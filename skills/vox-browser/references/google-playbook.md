@@ -1,6 +1,7 @@
 # Google playbook (search + blocked-site reads via Chrome)
 
-The real Chrome session is the LAST rung of the anti-bot ladder. Use it for two jobs.
+The real Chrome session is the browser rung of the anti-bot ladder; only the metered Firecrawl rung
+comes after it. Use it for two jobs.
 
 ## 1. Google search (complements vox-web's Brave)
 - Navigate `https://www.google.com/search?q=<url-encoded query>`; `get_page_text`.

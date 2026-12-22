@@ -83,8 +83,10 @@ so the orchestrator degrades to the aggregator-only `⚠` tag rather than assert
    keepa.com product URL.
 
 **Safety (HARD):** if keepa.com presents an interactive **Cloudflare Turnstile** challenge (not the
-silent pass), or any CAPTCHA, **do not solve it** — mark `status: blocked` and return so the
-orchestrator degrades to CCC. Never enter Keepa credentials. Read-only.
+silent pass), or any CAPTCHA, make at most **two tries**: screenshot, click the checkbox by
+coordinate (or the matching tiles, then Verify, if an image grid appears), wait 3-4 s, screenshot to
+check. Still blocked → mark `status: blocked` and return so the orchestrator degrades to CCC. Never
+use a solving service. Never enter Keepa credentials. Read-only.
 
 **Note:** the data rides a WebSocket to `push.keepa.com` (no XHR); the Amazon-page Keepa chart is a
 cross-origin iframe — do not try to read it from the Amazon DOM. Decode logic lives only in

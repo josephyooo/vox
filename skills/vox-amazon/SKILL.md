@@ -65,5 +65,5 @@ summary; the escalated Keepa curve is rendered by the orchestrator from the brow
 ## Return
 The digest contract, led by a one-line capability status. CCC summary figures cite the CCC product
 URL; search figures cite the Amazon `/dp/<ASIN>` URL and carry their best-effort hedge. Any finalist
-needing the daily curve carries its `needs-browser: keepa-history(...)` tag. Status: `ok` |
-`no-signal` | `no-capability`. Empty → no-signal. Never fabricate.
+needing the daily curve carries its `needs-browser: keepa-history(...)` tag. Status per the
+digest contract; empty → `no-signal`. Never fabricate.

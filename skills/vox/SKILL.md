@@ -67,11 +67,11 @@ Read-only. NEVER fabricate; degrade honestly. All work runs on the user's subscr
      parallel (for place finalists, `vox-maps` per finalist) to pin facts + recent sentiment (label
      each finalist `triaged` = snippet/listing-level only, or `verified` = page or record actually
      read).
-   - **Conflict trigger (BOTH skeletons, MANDATORY):** if any digest's "Conflicts / disagreements"
+   - **Conflict trigger (both skeletons):** if any digest's "Conflicts / disagreements"
      slot is non-empty, or a high-stakes claim (event date, toll, who/what/where) is contested or
-     self-flagged a likely extraction error, you MUST resolve it before render — EVEN IF the headline
-     facts already corroborate 2+ channels. The 2+-channel rule PROMOTES a candidate; it does NOT clear
-     a conflicting figure. Resolve cheaply: ONE narrow re-fetch of just that fact (your own
+     self-flagged a likely extraction error, resolve it before render, even when the headline facts
+     already corroborate in 2+ channels: that rule promotes a candidate, it does not clear a
+     conflicting figure. Resolve cheaply: ONE narrow re-fetch of just that fact (your own
      WebFetch/WebSearch; escalate to a directed `vox-web` verifier only if the re-fetch is itself
      blocked — never retry a 403/429).
    - **No-finalist branch (Skeleton B):** there is no per-finalist wave — instead run a lightweight
@@ -203,8 +203,9 @@ Availability gate (keyed off the routing-time PRODUCT / full-history need):
 - **`amazon-cli` unavailable (exit 4)** → declare lost Amazon coverage; proceed with the HTTP three.
 - **Single-browser coordination:** if a run needs BOTH logistics AND Keepa history, the one
   `vox-browser` agent serves them SERIALLY (never a second browser agent).
-- **No CAPTCHA solving** (restate the hard rule): an Amazon bot-check / Keepa Turnstile *interactive*
-  challenge → `blocked` → degrade to CCC. Never solve, never bypass.
+- **CAPTCHAs:** `vox-browser` gets two tries at one (steps in its Safety section); if it is still
+  blocked → `blocked` → degrade to CCC. `vox-amazon` has no browser, so an Amazon bot-check there is
+  `blocked` straight away.
 - **Honesty carry-through:** `priceStatus`/`reviewCountStatus == unavailable` render as `⚠`, never `0`;
   a `blocked` search is a partial candidate set, explicitly disclosed; cite every figure to the Amazon
   `/dp/<ASIN>` or CCC product URL.
