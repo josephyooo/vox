@@ -40,7 +40,9 @@ Read-only. NEVER fabricate; degrade honestly. All work runs on the user's subscr
    curve (drives the Product-tier gate + Keepa escalation below). **TikTok/YouTube video URLs, playlists, or collections → the video tier (`vox-video`)**,
    which ingests each video and surfaces candidate places for the other sources to corroborate
    (drives the Video-tier gate below).
-3. **Wave 1 — discovery.** Dispatch ONE subagent per source IN PARALLEL via the Agent tool. NOTE:
+3. **Wave 1 — discovery.** Dispatch ONE subagent per source IN PARALLEL via the Agent tool.
+   Reddit, X and web always run: skip one only when its probe fails or the user says to. "I expect
+   little there" is not a reason; run it and report `no-signal`. NOTE:
    every `vox-*` source (reddit, x, web, maps, browser, video, amazon) is a SKILL, not a registered agent
    type — dispatch each as `subagent_type: general-purpose` (or `Explore`) and tell it to invoke its
    `vox-<source>` skill as its FIRST action; never pass `subagent_type: vox-reddit/…` (it errors
@@ -66,7 +68,11 @@ Read-only. NEVER fabricate; degrade honestly. All work runs on the user's subscr
    - **Per-finalist (Skeleton A):** for each finalist, dispatch narrow stateless verifiers in
      parallel (for place finalists, `vox-maps` per finalist) to pin facts + recent sentiment (label
      each finalist `triaged` = snippet/listing-level only, or `verified` = page or record actually
-     read).
+     read). For restaurants and other local places, a rating and review count is not enough to name a
+     pick. Before rendering, have the one `vox-browser` agent open the top 2 finalists on Google Maps,
+     sort reviews by Newest, and return for the past 12 months: how many it read, the share that are
+     complaints, the repeated complaints, and the dishes praised or panned. Do not build the pick on
+     delivery-app reviews alone, which skew positive.
    - **Conflict trigger (both skeletons):** if any digest's "Conflicts / disagreements"
      slot is non-empty, or a high-stakes claim (event date, toll, who/what/where) is contested or
      self-flagged a likely extraction error, resolve it before render, even when the headline facts
